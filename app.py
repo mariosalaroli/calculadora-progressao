@@ -360,9 +360,9 @@ with aba_res:
     liquido = round(corrigido - desconto, 2)
     pct_hon = f"{HONORARIOS * 100:g}%"
     sub_valor = (f"R$ {br(corrigido)} corrigido até {mes_ano(ATUALIZAR_ATE)} − {pct_hon} de honorários"
-                 if com_honorarios else f"corrigido pela Selic até {mes_ano(ATUALIZAR_ATE)}, sem desconto")
+                 if com_honorarios else f"corrigido pela Selic até {mes_ano(ATUALIZAR_ATE)}")
     grade([
-        card("Valor a receber", f"R$ {br(liquido)}", sub_valor, destaque=True, sub_verde=True),
+        card("Valor a receber bruto", f"R$ {br(liquido)}", sub_valor, destaque=True, sub_verde=True),
         card("Atraso da 1ª progressão", f"{res.shift} {'mês' if res.shift == 1 else 'meses'}", atraso_sub),
         card("Meses com diferença", f"{meses_dif}", periodo),
     ])
@@ -376,7 +376,7 @@ with aba_res:
     if com_honorarios:
         linhas_ext += [("=", f"Total corrigido até {mes_ano(ATUALIZAR_ATE)}", corrigido, "tot", 1.0, CINZA),
                        ("−", "Honorários advocatícios", desconto, "desc", (desconto / corrigido if corrigido else 0), VERMELHO)]
-    linhas_ext.append(("=", "Valor a receber", liquido, "final", (liquido / corrigido if corrigido else 0), VERDE))
+    linhas_ext.append(("=", "Valor a receber bruto", liquido, "final", (liquido / corrigido if corrigido else 0), VERDE))
     extrato(linhas_ext)
 
     # nível recebido x devido
